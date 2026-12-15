@@ -3,6 +3,14 @@
 This repository contains the official implementation of the paper [BIMCV-R: A Landmark Dataset for 3D CT Text-Image Retrieval](https://arxiv.org/pdf/2403.15992).  
 MedFinder is a multimodal retrieval system for medical imaging and text, specifically designed for CT scans and radiology reports. It leverages contrastive learning and cross-attention mechanisms to build a joint embedding space for effective cross-modal retrieval.
 
+## Retrieval weights and reproduction
+
+**[Download the SPECTRE adapter](https://huggingface.co/cyd0806/MedFinder-SPECTRE-Adapter)** · **[Reproduce the experiment](reproduction/README.md)**
+
+The released checkpoint works on precomputed CT and report embeddings. It was trained on a 317-series subset with a patient-disjoint split. The test gallery contains 64 pairs. This is a new experiment with different encoders and cannot be compared directly with Table 2 of the paper.
+
+The [reproduction guide](reproduction/README.md) also covers training a 3D ViT on all 8,069 CTs using the original metadata. Full-scale weights are pending. The scripts below document the earlier implementation and may require changes to local paths.
+
 ## Dataset Availability
 
 Our dataset, **BIMCV-R**, is publicly accessible and can be directly downloaded from **Hugging Face**:  
