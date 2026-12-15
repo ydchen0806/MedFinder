@@ -36,14 +36,35 @@ The [corrected feature set](https://huggingface.co/datasets/chn123/spectre-ctrat
 
 The adapted model improves reciprocal rank in both directions. For CT queries, R@1 and R@10 each lose one hit. The cohort, encoders and gallery size differ from the [MICCAI 2024 paper](https://arxiv.org/abs/2403.15992). This pilot does not establish a gain over the paper. The feature source documents geometry limitations. Pretraining overlap is unknown.
 
+## Evaluate the 131-series 3D ViT pilot
+
+[Download the pilot checkpoint and results](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot131). This experiment uses the four smallest complete CT archives. We kept the patient assignments from the full split. There are 91 training, 10 validation and 30 test pairs, each from a different patient. The BiomedCLIP initialization at epoch 13 had the highest validation MRR of the three runs. The test gallery is small and retrieval is close to chance.
+
+| Query | R@1 (%) | R@5 (%) | R@10 (%) | MRR |
+|---|---:|---:|---:|---:|
+| CT | 0.00 | 20.00 | 40.00 | 0.1262 |
+| Report | 3.33 | 23.33 | 30.00 | 0.1385 |
+| Random ranking, expected | 3.33 | 16.67 | 33.33 | 0.1332 |
+
+Use this checkpoint to check the pipeline. One hit changes recall by 3.33 percentage points. The gallery size and cohort differ from the paper. For an exact code match, run the following commands with the scripts from this revision. The evaluation checks source and checkpoint hashes, prepares missing scans and compares the scores to the released metrics.
+
+```bash
+hf download cyd0806/BIMCV-R --repo-type dataset --revision 4f5b6099f0c75bfd1a9b9fa80d2048142ede1844 \
+  'CT_5_4.zip' 'CT_6_4.zip' 'CT_10_4.zip' 'CT_2_4.zip' 'meta_1.zip' 'BIMCV-R.csv' --local-dir data
+hf download cyd0806/MedFinder-BIMCV-R-ViT-Pilot131 model.safetensors config.json evaluation.json --local-dir pilot
+python biomed.py data/meta_1.zip text.safetensors
+python pilot131.py data cache text.safetensors pilot --eval-only
+python pilot131.py data cache text.safetensors runs/pilot131
+```
+
 ## Train a 3D ViT from the original CT volumes
 
-This is a separate reimplementation of the paper's two-view training approach. The adapter checkpoint above is incompatible with this architecture. Full-scale results and a trained ViT checkpoint are pending.
+This is a separate reimplementation of the paper's two-view training approach. The adapter checkpoint above is incompatible with this architecture. Full-scale training results and weights are pending.
 
 Download all 40 CT archives and the metadata file. Allow about 705 GB for the release plus space for the cache. Run the text step on a GPU with internet access or pass `--weights` pointing at a local snapshot of [BiomedCLIP](https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/tree/9f341de24bfb00180f1b847274256e9b65a3a32e). The tokenizer and checkpoint must be from that revision.
 
 ```bash
-hf download cyd0806/BIMCV-R --repo-type dataset --include 'CT_*.zip' 'meta_1.zip' 'BIMCV-R.csv' --local-dir data
+hf download cyd0806/BIMCV-R --repo-type dataset --revision 4f5b6099f0c75bfd1a9b9fa80d2048142ede1844 --local-dir data
 python prepare.py data cache
 python biomed.py data/meta_1.zip text.safetensors
 python medfinder.py data/meta_1.zip cache text.safetensors runs/patient --split patient --arch base

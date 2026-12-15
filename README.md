@@ -7,7 +7,11 @@ MedFinder is a multimodal retrieval system for medical imaging and text, specifi
 
 **[Download the SPECTRE adapter](https://huggingface.co/cyd0806/MedFinder-SPECTRE-Adapter)** · **[Reproduce the experiment](reproduction/README.md)**
 
-The released checkpoint works on precomputed CT and report embeddings. It was trained on a 317-series subset with a patient-disjoint split. The test gallery contains 64 pairs. This is a new experiment with different encoders and cannot be compared directly with Table 2 of the paper.
+**[Download the 3D ViT pilot](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot131)** · **[Evaluate or retrain on four CT archives](reproduction/README.md#evaluate-the-131-series-3d-vit-pilot)**
+
+The 3D ViT pilot uses 131 raw CT series. On a patient-disjoint test gallery of 30 pairs, mean bidirectional MRR was 0.1324, close to the random expectation of 0.1332. Use this checkpoint to verify the training and evaluation pipeline.
+
+The SPECTRE adapter works on precomputed CT and report embeddings. It was trained on a 317-series subset with a patient-disjoint split. The test gallery contains 64 pairs. This is a new experiment with different encoders and cannot be compared directly with Table 2 of the paper.
 
 The [reproduction guide](reproduction/README.md) also covers training a 3D ViT on all 8,069 CTs using the original metadata. Full-scale weights are pending. The scripts below document the earlier implementation and may require changes to local paths.
 
