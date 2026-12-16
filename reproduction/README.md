@@ -8,6 +8,12 @@ python -m pip install -r requirements-retrieval.txt
 python -m unittest test_retrieval
 ```
 
+## Multiscale retrieval with frozen SPECTRE encoders
+
+[Code, preparation and evaluation](multiscale/README.md) · [Download the six retrieval heads](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371)
+
+On the same 875-pair pilot test gallery as the dual-view ViT below, the new model retrieves the correct English report in the first ten for 208 of 875 CT queries (23.77%). In the reverse direction it retrieves the correct CT for 199 of 875 queries (22.74%). The model uses bilingual training and English-only evaluation. It changes the backbone, training filter and number of views. This subset cannot establish a full-dataset comparison with the original paper.
+
 ## Compare single and dual views on 25 archives
 
 [Download the dual-view checkpoint, training curves and scores](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot4371). This pilot uses the 25 smallest complete BIMCV-R CT archives, totalling 4,371 pairs. It includes the earlier four-archive pilot. We kept the full patient assignments. We excluded 205 training pairs absent from the top-level CSV and retained all validation and test pairs. The resulting training, validation and test sets have 2,839, 452 and 875 pairs from 2,229, 351 and 688 patients respectively, with no patient overlap.

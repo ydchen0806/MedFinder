@@ -1,0 +1,158 @@
+{
+  "vendor/LICENSE": {
+    "file": "LICENSE",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "ce330b1b2f6d499b63ded97f4c1339a3523b013391eef8975ac380c800071715"
+  },
+  "vendor/LICENSE_MODELS": {
+    "file": "LICENSE_MODELS",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "09ee9e203ad9bb0548ce248e0906ba3215d6feb47e54f02c8fbf82349fe07f39"
+  },
+  "vendor/config.json": {
+    "file": "config.json",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "a4fa93bd048358d95f2ef1dbd23175d83b8eedc7fd2bf970dcd668659e2ca602"
+  },
+  "vendor/modeling_spectre.py": {
+    "file": "modeling_spectre.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "11feb39de5556f7e3bc30a4685002356366ea99889ef8dc365c974fb6cca568c"
+  },
+  "vendor/q/config.json": {
+    "file": "config.json",
+    "repo": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "sha256": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9"
+  },
+  "vendor/q/tokenizer_config.json": {
+    "file": "tokenizer_config.json",
+    "repo": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "sha256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0"
+  },
+  "vendor/spectre/__init__.py": {
+    "file": "spectre/__init__.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "fd964fee4f6ffed42506bfea1ab9a852a366193168ca89b12b5b4b4218839c15"
+  },
+  "vendor/spectre/model.py": {
+    "file": "spectre/model.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "b676f83cbf3a768259a8bcf1799d43b14f95e6d1f1b286d98782c81e4428cacd"
+  },
+  "vendor/spectre/models/__init__.py": {
+    "file": "spectre/models/__init__.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "6112dbd9b8999a2af8254f9c716bd6df7ff27d8df3d18b162d433e7f40f4881c"
+  },
+  "vendor/spectre/models/layers/__init__.py": {
+    "file": "spectre/models/layers/__init__.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "8ab81e3ca169bd081cb155c267b53177934446835692e8121da5462defa50a7c"
+  },
+  "vendor/spectre/models/layers/attention.py": {
+    "file": "spectre/models/layers/attention.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "f8c000e499cb1422e50da844beef3ba71cce636a0e7e569b0bd244e5f9deedc6"
+  },
+  "vendor/spectre/models/layers/layernorm.py": {
+    "file": "spectre/models/layers/layernorm.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "37c5db01e224d7a43d070179f382e36bc70bb089b7f71b1d9b32276f9588556d"
+  },
+  "vendor/spectre/models/layers/patch_embed.py": {
+    "file": "spectre/models/layers/patch_embed.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "9a1260965e2de9e4c647d7f716aaa89ddcbdba406d885f8b0221d9fe7c0ec5bd"
+  },
+  "vendor/spectre/models/layers/rotary_pos_embed.py": {
+    "file": "spectre/models/layers/rotary_pos_embed.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "0ed0cf4b0953ca612296ee6955059f56a411836cfbaf0cccd3a14b4430dac320"
+  },
+  "vendor/spectre/models/vision_transformer.py": {
+    "file": "spectre/models/vision_transformer.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "1c3f93930d8c871926bf9b4b34f050d5e1f40ce8a5a7434430ee32ae1bd347a8"
+  },
+  "vendor/spectre/models/vision_transformer_features.py": {
+    "file": "spectre/models/vision_transformer_features.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "09b8d288a7d785513d1d1a0ebddaf11600fb1c2b71f90b2274d2168de94a3de6"
+  },
+  "vendor/spectre/presets.py": {
+    "file": "spectre/presets.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "474e179b3414ae9f9942b79b3fc64a11181400b02cbeed20df2053d3afcfd1cc"
+  },
+  "vendor/spectre/utils/__init__.py": {
+    "file": "spectre/utils/__init__.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "c45ba91f2609a9a98f45952c5184ff82d4e70b09289bef6a3b1544792427566a"
+  },
+  "vendor/spectre/utils/_utils.py": {
+    "file": "spectre/utils/_utils.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "76ccaf6a6f801deef448bbce9c62725b517ff800f9d2a98158126b64b1793862"
+  },
+  "vendor/spectre/utils/modeling.py": {
+    "file": "spectre/utils/modeling.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "5ebcba318afb922dba233063dc2dae5f0b3752c6519d885dd95cf86625eb8708"
+  },
+  "vendor/spectre/windowing.py": {
+    "file": "spectre/windowing.py",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "9c9109ef5ee063abfac60bad6dd6643a913ba27f13e4c9ca2b0cbe49d67b0535"
+  },
+  "weights/SigLIP_projection_head_image.pt": {
+    "file": "SigLIP_projection_head_image.pt",
+    "repo": "cclaess/SPECTRE",
+    "revision": "b166c0bd4867cdc1d31eda445f2d538572d3dfff",
+    "sha256": "0db4753039fd08e9f874b3b9aeeaff8444483421c94e77f0f57a969d86e5c437"
+  },
+  "weights/SigLIP_projection_head_text.pt": {
+    "file": "SigLIP_projection_head_text.pt",
+    "repo": "cclaess/SPECTRE",
+    "revision": "b166c0bd4867cdc1d31eda445f2d538572d3dfff",
+    "sha256": "4b273a85d5f3f90d9a00e280b135b1746f9cf7529d7108320c5f76a40b462f4a"
+  },
+  "weights/model.safetensors": {
+    "file": "model.safetensors",
+    "repo": "cclaess/SPECTRE-Large",
+    "revision": "e9ad7d194d6e8598345111234c5d0056d90ddc40",
+    "sha256": "c90810e90d833cfff54880997fad4d964963fef4dd6824789f44a5bed063cb61"
+  },
+  "weights/spectre_qwen3_embedding_0.6B_lora.pt": {
+    "file": "spectre_qwen3_embedding_0.6B_lora.pt",
+    "repo": "cclaess/SPECTRE",
+    "revision": "b166c0bd4867cdc1d31eda445f2d538572d3dfff",
+    "sha256": "c6779105c95deed2c0e19a2486a542e6de000a16b87e48e162a0e355c299b87d"
+  },
+  "weights/tokenizer.json": {
+    "file": "tokenizer.json",
+    "repo": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a"
+  }
+}
