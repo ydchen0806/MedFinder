@@ -51,6 +51,27 @@ python pilot25.py check data cache text.safetensors runs/pilot25 --resident
 python pilot25_stats.py data cache text.safetensors runs/pilot25 --resident
 ```
 
+### Vary the training seed
+
+The released checkpoint and test values above use the original run with training seed 1194. We followed it with two validation-only repeats. All three use the same patient assignments. Each cell reports the highest validation MRR across eight epochs. The small number of seeds limits any conclusion about generalization. See [per-epoch validation results](pilot25_validation.json).
+
+| Training seed | Single view | Dual view | Dual minus single |
+|---|---:|---:|---:|
+| 1194 | 0.03786 | 0.04239 | +0.00453 |
+| 1195 | 0.04275 | 0.04347 | +0.00072 |
+| 1196 | 0.04034 | 0.03967 | -0.00067 |
+| Three-run mean | 0.04032 | 0.04185 | +0.00153 |
+
+Reproduce the validation-only repeats with the same data, cache and text features.
+
+```bash
+for seed in 1195 1196; do
+  for mode in single dual; do
+    python pilot25_seeds.py "$mode" "$seed" data cache text.safetensors runs/repeats --resident
+  done
+done
+```
+
 ## Start with the released adapter
 
 [Download the weights and model card](https://huggingface.co/cyd0806/MedFinder-SPECTRE-Adapter). This experiment trains two 512-dimensional residual projections with symmetric contrastive loss on a subset of BIMCV-R. It requires SPECTRE-Large image and text **SigLIP projections**. It cannot encode a raw CT or a string. The [model card](https://huggingface.co/cyd0806/MedFinder-SPECTRE-Adapter) includes an inference example.
