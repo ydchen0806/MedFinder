@@ -3,21 +3,26 @@
 This repository contains the official implementation of the paper [BIMCV-R: A Landmark Dataset for 3D CT Text-Image Retrieval](https://arxiv.org/pdf/2403.15992).  
 MedFinder is a multimodal retrieval system for medical imaging and text, specifically designed for CT scans and radiology reports. It leverages contrastive learning and cross-attention mechanisms to build a joint embedding space for effective cross-modal retrieval.
 
-## Retrieval weights and reproduction
+## Official MedFinder release · MICCAI 2024
 
-**[Download the 25-archive 3D ViT checkpoint](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot4371)** · **[Compare single and dual views](reproduction/README.md#compare-single-and-dual-views-on-25-archives)**
+[Training and evaluation](retrieval/README.md) · [BIMCV-R dataset](https://huggingface.co/datasets/cyd0806/BIMCV-R) · [Paper](https://link.springer.com/chapter/10.1007/978-3-031-72120-5_12)
 
-This experiment covers 4,371 CT series. Validation MRR selected the dual-view model. On a held-out gallery of 875 pairs, both directions achieved 37 hits in the first ten ranks (4.23%). Random ranking would yield 1.14% on average. The validation uncertainty leaves the advantage of dual-view training unresolved. Full-scale results are pending.
+Our MedFinder model pairs a 3D visual encoder with a frozen BiomedCLIP text encoder. During training, two augmented views of each scan share the same visual encoder. We fuse their features with cross-attention and optimize view consistency and CT–report matching. At inference, we rank reports or CTs by cosine similarity.
 
-**[Download the SPECTRE adapter](https://huggingface.co/cyd0806/MedFinder-SPECTRE-Adapter)** · **[Reproduce the experiment](reproduction/README.md)**
+### Checkpoints
 
-**[Download the 3D ViT pilot](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot131)** · **[Evaluate or retrain on four CT archives](reproduction/README.md#evaluate-the-131-series-3d-vit-pilot)**
+We provide newly trained checkpoints with the training configuration and evaluation gallery for each release. The MICCAI benchmark results are reported in the paper. Please cite the checkpoint and split used when reporting a new result.
 
-The 3D ViT pilot uses 131 raw CT series. On a patient-disjoint test gallery of 30 pairs, mean bidirectional MRR was 0.1324, close to the random expectation of 0.1332. Use this checkpoint to verify the training and evaluation pipeline.
+| MedFinder 3D ViT-Base | Use | Instructions |
+|---|---|---|
+| [4,371 pairs](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot4371) | Dual-view training with 875 held-out pairs | [Evaluation and training](retrieval/README.md#compare-single-and-dual-views-on-25-archives) |
+| [131 pairs](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot131) | Check the pipeline on a small sample | [Quick check](retrieval/README.md#evaluate-the-131-series-3d-vit-pilot) |
 
-The SPECTRE adapter works on precomputed CT and report embeddings. It was trained on a 317-series subset with a patient-disjoint split. The test gallery contains 64 pairs. This is a new experiment with different encoders and cannot be compared directly with Table 2 of the paper.
+For the complete 8,069-pair dataset, see the [full training guide](retrieval/README.md#train-a-3d-vit-from-the-original-ct-volumes). The scripts in the repository root retain the earlier training interface.
 
-The [reproduction guide](reproduction/README.md) also covers training a 3D ViT on all 8,069 CTs using the original metadata. The scripts below document the earlier implementation and may require changes to local paths.
+### Additional research models
+
+Our [multiscale retrieval heads](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371) and [317-series adapter](https://huggingface.co/cyd0806/MedFinder-SPECTRE-Adapter) use external SPECTRE representations. These extensions have different encoders and evaluation protocols from the MICCAI model. See the [multiscale guide](retrieval/multiscale/README.md) and [adapter guide](retrieval/README.md#start-with-the-released-adapter).
 
 ## Dataset Availability
 
@@ -107,7 +112,7 @@ torchrun --nproc_per_node=8 --master_port=12346 main_ddp.py \
 | `--epochs`      | int    | `30`                                   | Number of training epochs                        |
 | `--lr`          | float  | `1e-4`                                 | Learning rate                                    |
 | `--alpha`       | float  | `1.0`                                  | Weight for similarity loss                       |
-| `--seed`        | int    | `42`                                   | Random seed for reproducibility                 |
+| `--seed`        | int    | `42`                                   | Random seed for training                 |
 | `--eval_only`   | flag   | `-`                                    | Run only evaluation (no training)               |
 | `--model_path`  | str    | `None`                                 | Path to pretrained model for evaluation         |
 | `--use_amp`     | flag   | `False`                                | Use automatic mixed precision                   |

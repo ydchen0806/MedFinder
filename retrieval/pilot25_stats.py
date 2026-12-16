@@ -9,6 +9,7 @@ import torch
 import torch.nn.functional as F
 from safetensors.torch import load_file
 
+from pilot_checks import matches_release
 import medfinder as mf
 import train_search as search
 from pilot25 import split, materialize, batches, spec, MODES
@@ -17,7 +18,7 @@ from metrics import selection, metrics
 
 def score(path, cfg, data, device, expected):
     assert search.digest(path) == cfg['sha256']
-    assert all(cfg[k] == v for k, v in spec().items())
+    assert matches_release(cfg, spec())
     model = mf.MedFinder('base')
     model.load_state_dict(load_file(str(path)), strict=True)
     model.to(device)

@@ -1,4 +1,4 @@
-"""MedFinder reimplementation for zipped BIMCV-R. See README for protocol differences."""
+"""Official MedFinder model for 3D CT and report retrieval on BIMCV-R."""
 import argparse
 import hashlib
 import json

@@ -14,6 +14,7 @@ from safetensors.torch import load_file, save_file
 import torch
 import torch.nn.functional as F
 
+from pilot_checks import matches_release
 import medfinder as mf
 import train_search as search
 from metrics import selection
@@ -183,7 +184,7 @@ def evaluate(args, groups, texts):
     if args.mode == 'select':
         results = [json.loads((root / m / 'completed.json').read_text()) for m in MODES]
         assert [cfg['variant'] for cfg in results] == list(MODES)
-        assert all(all(cfg[k] == v for k, v in spec().items()) for cfg in results)
+        assert all(matches_release(cfg, spec()) for cfg in results)
         assert json.loads((root / 'single/initial.json').read_text()) == json.loads(
             (root / 'dual/initial.json').read_text())
         cfg = max(results, key=lambda z: selection(z['validation']))
@@ -195,7 +196,7 @@ def evaluate(args, groups, texts):
         cfg = json.loads((root / 'config.json').read_text())
         results = json.loads((root / 'search.json').read_text())
         assert cfg == max(results, key=lambda z: selection(z['validation']))
-    assert all(cfg[k] == v for k, v in spec().items())
+    assert matches_release(cfg, spec())
     path = root / 'model.safetensors'
     assert search.digest(path) == cfg['sha256']
     state = load_file(str(path))

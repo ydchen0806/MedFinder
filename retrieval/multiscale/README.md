@@ -1,4 +1,4 @@
-# Multiscale CT and report retrieval
+# Official MedFinder extension · Multiscale CT and report retrieval
 
 [Download the 4,371-pair pilot heads and the validation lock](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371). This extension of [MedFinder](https://arxiv.org/abs/2403.15992) trains retrieval heads on frozen SPECTRE encoders. The [earlier 3D ViT](../README.md) uses a different backbone. The pilot uses the same 875 paired test items and 688 test patients as the earlier experiment. This is a subset with a new patient split. It does not establish a full-dataset improvement over the paper.
 

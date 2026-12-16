@@ -1,4 +1,4 @@
-"""Validation-only search for MedFinder. Run alongside the GitHub reproduction files."""
+"""MedFinder training and checkpoint selection on the validation set."""
 import argparse
 import csv
 import hashlib

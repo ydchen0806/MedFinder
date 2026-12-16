@@ -10,6 +10,7 @@ from torch.utils.data import DataLoader
 from safetensors import safe_open
 from safetensors.torch import load_file
 
+from pilot_checks import matches_release
 import medfinder as mf
 import train_search as search
 from prepare import store
@@ -78,7 +79,7 @@ def main(args):
         search.write(path / 'config.json', best)
         search.write(path / 'search.json', results)
     cfg = json.loads((path / 'config.json').read_text())
-    assert all(cfg[k] == v for k, v in spec.items())
+    assert matches_release(cfg, spec)
     assert search.digest(path / 'model.safetensors') == cfg['sha256']
     state = load_file(str(path / 'model.safetensors'))
     model = mf.MedFinder('base')
