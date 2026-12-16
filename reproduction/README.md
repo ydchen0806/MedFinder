@@ -8,6 +8,49 @@ python -m pip install -r requirements-retrieval.txt
 python -m unittest test_retrieval
 ```
 
+## Compare single and dual views on 25 archives
+
+[Download the dual-view checkpoint, training curves and scores](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot4371). This pilot uses the 25 smallest complete BIMCV-R CT archives, totalling 4,371 pairs. It includes the earlier four-archive pilot. We kept the full patient assignments. We excluded 205 training pairs absent from the top-level CSV and retained all validation and test pairs. The resulting training, validation and test sets have 2,839, 452 and 875 pairs from 2,229, 351 and 688 patients respectively, with no patient overlap.
+
+The single-view model encodes one augmented volume and uses a symmetric contrastive loss. The dual-view model adds a second augmentation, within-scan cross-attention and a consistency loss. Both used BiomedCLIP initialization, the same shuffled batches of 32 and eight epochs. We selected the variant and epoch by mean bidirectional validation MRR. Both use one CT view at inference.
+
+| Variant | Epoch | Validation MRR | CT → report R@10 | Report → CT R@10 |
+|---|---:|---:|---:|---:|
+| Before fine-tuning | 0 | 0.02171 | 3.32% | 4.65% |
+| Single view | 6 | 0.03786 | 7.08% | 7.74% |
+| Dual view | 4 | 0.04239 | 6.86% | 7.74% |
+
+For the selected checkpoints, the validation MRR difference was +0.00453. The paired 95% patient-bootstrap interval from −0.00476 to +0.01387 includes zero. The interval uses a fixed gallery and does not capture model selection or training-seed variation. These results leave the architecture comparison open.
+
+Only the dual-view checkpoint from epoch 4 was evaluated on the 875-pair test gallery. Mean bidirectional test MRR was 0.02019. The test set contains 803 distinct English reports. Ties follow metadata order. This cohort differs from the original paper and cannot support claims of improvement over its results.
+
+| Query → target | R@1 | R@5 | R@10 | MRR |
+|---|---:|---:|---:|---:|
+| CT → report | 0.34% | 1.71% | 4.23% | 0.02046 |
+| Report → CT | 0.23% | 2.63% | 4.23% | 0.01992 |
+| Random ranking, expected | 0.11% | 0.57% | 1.14% | 0.00840 |
+
+Accept the [dataset conditions](https://huggingface.co/datasets/cyd0806/BIMCV-R) and sign in using `hf auth login`. Run the following from this directory in Bash. The dataset subset requires about 383 GB plus cache space. Each invocation checks the 25 archive hashes. The `--resident` option keeps input images on the GPU. Omit it to use host memory for CTs. The script verifies preprocessing metadata, source hashes and checkpoint integrity. Floating-point differences can slightly change close ranks across environments.
+
+```bash
+archives=$(python -c 'import json; print(" ".join(json.load(open("pilot25_archives.json"))))')
+hf download cyd0806/BIMCV-R $archives meta_1.zip BIMCV-R.csv --repo-type dataset --revision 4f5b6099f0c75bfd1a9b9fa80d2048142ede1844 --local-dir data
+python biomed.py data/meta_1.zip text.safetensors
+hf download cyd0806/MedFinder-BIMCV-R-ViT-Pilot4371 model.safetensors config.json search.json evaluation.json --local-dir released25
+python pilot25.py check data cache text.safetensors released25 --resident
+python pilot25_stats.py data cache text.safetensors released25 --resident
+```
+
+To retrain, use a fresh output directory. Run both variants before selecting. The statistics script computes the paired validation interval when both checkpoints are present.
+
+```bash
+python pilot25.py single data cache text.safetensors runs/pilot25 --resident
+python pilot25.py dual data cache text.safetensors runs/pilot25 --resident
+python pilot25.py select data cache text.safetensors runs/pilot25 --resident
+python pilot25.py check data cache text.safetensors runs/pilot25 --resident
+python pilot25_stats.py data cache text.safetensors runs/pilot25 --resident
+```
+
 ## Start with the released adapter
 
 [Download the weights and model card](https://huggingface.co/cyd0806/MedFinder-SPECTRE-Adapter). This experiment trains two 512-dimensional residual projections with symmetric contrastive loss on a subset of BIMCV-R. It requires SPECTRE-Large image and text **SigLIP projections**. It cannot encode a raw CT or a string. The [model card](https://huggingface.co/cyd0806/MedFinder-SPECTRE-Adapter) includes an inference example.

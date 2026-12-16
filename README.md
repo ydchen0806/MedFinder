@@ -5,6 +5,10 @@ MedFinder is a multimodal retrieval system for medical imaging and text, specifi
 
 ## Retrieval weights and reproduction
 
+**[Download the 25-archive 3D ViT checkpoint](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot4371)** · **[Compare single and dual views](reproduction/README.md#compare-single-and-dual-views-on-25-archives)**
+
+This experiment covers 4,371 CT series. Validation MRR selected the dual-view model. On a held-out gallery of 875 pairs, both directions achieved 37 hits in the first ten ranks (4.23%). Random ranking would yield 1.14% on average. The validation uncertainty leaves the advantage of dual-view training unresolved. Full-scale results are pending.
+
 **[Download the SPECTRE adapter](https://huggingface.co/cyd0806/MedFinder-SPECTRE-Adapter)** · **[Reproduce the experiment](reproduction/README.md)**
 
 **[Download the 3D ViT pilot](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot131)** · **[Evaluate or retrain on four CT archives](reproduction/README.md#evaluate-the-131-series-3d-vit-pilot)**
@@ -13,7 +17,7 @@ The 3D ViT pilot uses 131 raw CT series. On a patient-disjoint test gallery of 3
 
 The SPECTRE adapter works on precomputed CT and report embeddings. It was trained on a 317-series subset with a patient-disjoint split. The test gallery contains 64 pairs. This is a new experiment with different encoders and cannot be compared directly with Table 2 of the paper.
 
-The [reproduction guide](reproduction/README.md) also covers training a 3D ViT on all 8,069 CTs using the original metadata. Full-scale weights are pending. The scripts below document the earlier implementation and may require changes to local paths.
+The [reproduction guide](reproduction/README.md) also covers training a 3D ViT on all 8,069 CTs using the original metadata. The scripts below document the earlier implementation and may require changes to local paths.
 
 ## Dataset Availability
 
