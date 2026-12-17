@@ -18,14 +18,14 @@ Use a separate Python 3.12 environment with a CUDA build of PyTorch and a GPU wi
 python -m pip install -r ../requirements-retrieval.txt 'transformers>=5.0,<6' timm==1.0.22
 export PYTHONPATH="$PWD:$PWD/..:$PWD/vendor"
 export OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=3
-python -m unittest test_multiscale test_retrieval
+python -m unittest test_multiscale test_retrieval test_audit
 python assets.py
 ```
 
-Review [assets.json](assets.json). The helper downloads pinned encoder source, weights and tokenizer files, including Python code imported from the vendor directory. It checks SHA-256 for every file. Review the upstream code before use. Obtain authorized access to [BIMCV-R](https://huggingface.co/datasets/cyd0806/BIMCV-R) at revision `4f5b6099f0c75bfd1a9b9fa80d2048142ede1844`. Place `meta_1.zip`, `BIMCV-R.csv` and the 25 CT archives in [the pilot manifest](../pilot25_archives.json) in `../data`. Use a fresh cache and run directory. Keep inputs, embeddings and caches private.
+Review [assets.json](assets.json). The helper downloads pinned encoder source, weights and tokenizer files, including Python code imported from the vendor directory. It checks SHA-256 for every file. Review the upstream code before use. Obtain authorized access to [BIMCV-R](https://huggingface.co/datasets/cyd0806/BIMCV-R) at revision `4f5b6099f0c75bfd1a9b9fa80d2048142ede1844`. Place `meta_1.zip`, `BIMCV-R.csv` and the CT archives in `../data`. Choose [25 archives](../pilot25_archives.json) for the pilot or [all 40 archives](full.json) for the full patient split. Set the manifest before preparing or extracting any features. Use a fresh cache and run directory. Keep inputs, embeddings and caches private.
 
 ```bash
-manifest=../pilot25_archives.json
+manifest=../pilot25_archives.json  # for all 40 archives, use manifest=full.json
 python prepare_plus.py --manifest "$manifest"
 python text_features.py
 for scale in cache physical small
@@ -38,9 +38,12 @@ The physical view uses RAS orientation and nominal spacing of 0.5 × 0.5 × 1 mm
 
 ## Run released weights
 
+Use the release and manifest from the same experiment. For the pilot, run the following commands.
+
 ```bash
 hf download cyd0806/MedFinder-Multiscale-Pilot4371 --local-dir released
 python ensemble.py test --manifest "$manifest" --out released --lock released/locked.json
+python audit.py --manifest "$manifest" --release released --output check.json
 ```
 
 The test command checks the model hashes and verifies the saved scores exactly. Floating-point changes across hardware and library versions can change individual ranks. Use [score.py](score.py) for direct rankings without the exact-reload check. The pilot needs only the cache and physical views for inference. This example ranks seven report candidates for two scans using arbitrary row indices from a prepared feature directory. Substitute indices present in your cache.
@@ -58,9 +61,17 @@ similarity = scores("released", scans, reports)
 print(similarity.argsort(dim=1, descending=True))
 ```
 
+## Verify the retrieval scores
+
+[The independent check](audit.py) uses the public scoring function and counts how many candidates outrank the target, including earlier ties. It checks R@1, R@5, R@10, median rank, mean rank and MRR against `test.json` in both directions. Run with assertions enabled and give each run a new output filename.
+
+The frozen baseline averages cosine similarities from the same selected CT views before fitting any heads. We compare both methods on the same queries and candidates, resampling patients jointly 3,000 times for the paired 95% intervals. In the 875-pair pilot, CT → report R@10 increased from 14.29% to 23.77% (+9.49 percentage points, 95% interval +6.74 to +12.39). Report → CT rose from 14.17% to 22.74% (+8.57 points, +5.85 to +11.42).
+
+The primary result includes all queries, including duplicate English reports. A sensitivity check restricts only the query rows to those whose English text occurs exactly once in the test set. Every candidate remains in the gallery. All outputs are aggregate statistics.
+
 ## Train and select
 
-For a full run, start with all 40 archives, set `manifest=full.json` before preparation and use a new run directory. The full patient split has 5,669 / 787 / 1,613 pairs before training filters and 4,321 eligible training pairs. Patient assignments use the deterministic hash split in [metrics.py](../metrics.py).
+For a full run, start with all 40 archives, set `manifest=full.json` before preparation and use a new run directory. The full patient split has 5,669 / 787 / 1,613 pairs before training filters and 4,321 eligible training pairs. Patient assignments use the deterministic hash split in [metrics.py](../metrics.py). The full test set spans 1,068 metadata patients and 1,449 distinct English strings. Training has no patient or filename-subject overlap with validation or test. Validation and test have disjoint metadata patient IDs but one shared filename subject ID. We retain the original assignments.
 
 ```bash
 for scale in cache physical small
