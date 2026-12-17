@@ -1,47 +1,35 @@
 # MedFinder
 
-This repository contains the official implementation of the paper [BIMCV-R: A Landmark Dataset for 3D CT Text-Image Retrieval](https://arxiv.org/pdf/2403.15992).  
-MedFinder is a multimodal retrieval system for medical imaging and text, specifically designed for CT scans and radiology reports. It leverages contrastive learning and cross-attention mechanisms to build a joint embedding space for effective cross-modal retrieval.
+Official code and checkpoints for **[BIMCV-R: A Landmark Dataset for 3D CT Text-Image Retrieval](https://link.springer.com/chapter/10.1007/978-3-031-72120-5_12)**, MICCAI 2024.
 
-## Official MedFinder release · MICCAI 2024
+[Paper](https://arxiv.org/abs/2403.15992) · [Dataset](https://huggingface.co/datasets/cyd0806/BIMCV-R) · [Training and evaluation](retrieval/README.md) · [Multiscale weights](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371)
 
-[Training and evaluation](retrieval/README.md) · [BIMCV-R dataset](https://huggingface.co/datasets/cyd0806/BIMCV-R) · [Paper](https://link.springer.com/chapter/10.1007/978-3-031-72120-5_12)
+MedFinder retrieves English radiology reports from 3D CT scans and finds scans that match a report. Our MICCAI method combines two augmented views of a scan through cross-attention and aligns the CT representation with a frozen BiomedCLIP text encoder.
 
-Our MedFinder model pairs a 3D visual encoder with a frozen BiomedCLIP text encoder. During training, two augmented views of each scan share the same visual encoder. We fuse their features with cross-attention and optimize view consistency and CT–report matching. At inference, we rank reports or CTs by cosine similarity.
+## Official checkpoints
 
-### Checkpoints
+For the dual-view method, start with the [3D ViT training guide](retrieval/README.md#train-a-3d-vit-from-the-original-ct-volumes). For our newer **MedFinder Multiscale** model, follow the [feature extraction and scoring guide](retrieval/multiscale/README.md). We trained six retrieval heads on frozen, externally pretrained CT and text encoders. Download the encoders separately using the [asset manifest](retrieval/multiscale/assets.json).
 
-We provide newly trained checkpoints with the training configuration and evaluation gallery for each release. The MICCAI benchmark results are reported in the paper. Please cite the checkpoint and split used when reporting a new result.
+### BIMCV-R pilot results
 
-| MedFinder 3D ViT-Base | Use | Instructions |
-|---|---|---|
-| [4,371 pairs](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot4371) | Dual-view training with 875 held-out pairs | [Evaluation and training](retrieval/README.md#compare-single-and-dual-views-on-25-archives) |
-| [131 pairs](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot131) | Check the pipeline on a small sample | [Quick check](retrieval/README.md#evaluate-the-131-series-3d-vit-pilot) |
+Both checkpoints use the same 875 held-out CT–report pairs from 688 patients. Each query ranks the entire gallery independently. R@10 is the percentage of queries with the paired item in the first ten results.
 
-For the complete 8,069-pair dataset, see the [full training guide](retrieval/README.md#train-a-3d-vit-from-the-original-ct-volumes). The scripts in the repository root retain the earlier training interface.
+| Checkpoint | CT → report R@10 | Report → CT R@10 | Instructions |
+|---|---:|---:|---|
+| [MedFinder Multiscale](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371) | **23.77%** | **22.74%** | [Run the six heads](retrieval/multiscale/README.md#run-released-weights) |
+| [MedFinder dual-view 3D ViT](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot4371) | 4.23% | 4.23% | [Train and evaluate](retrieval/README.md#compare-single-and-dual-views-on-25-archives) |
 
-### Additional research models
+These runs cover 4,371 of the 8,069 BIMCV-R pairs. The encoders, training filters and number of views differ between runs. Report these pilot scores separately from the MICCAI benchmark. We will add the full patient-split results after evaluation.
 
-Our [multiscale retrieval heads](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371) and [317-series adapter](https://huggingface.co/cyd0806/MedFinder-SPECTRE-Adapter) use external SPECTRE representations. These extensions have different encoders and evaluation protocols from the MICCAI model. See the [multiscale guide](retrieval/multiscale/README.md) and [adapter guide](retrieval/README.md#start-with-the-released-adapter).
+For smaller experiments, see the [131-pair ViT checkpoint](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot131) and the [317-series adapter](retrieval/README.md#start-with-the-released-adapter).
 
-## Dataset Availability
+## Dataset access
 
-Our dataset, **BIMCV-R**, is publicly accessible and can be directly downloaded from **Hugging Face**:  
-🔗 [BIMCV-R on Hugging Face](https://huggingface.co/datasets/cyd0806/BIMCV-R)  
+[BIMCV-R on Hugging Face](https://huggingface.co/datasets/cyd0806/BIMCV-R) contains 8,069 CT volumes with paired reports and over two million slices. Sign in and accept the conditions for non-commercial academic research. Access is automatic and requires no email.
 
-The dataset includes:  
-- **8069** 3D CT volumes  
-- **Over 2 million** 2D CT slices  
-- **Medical reports** paired with each scan  
+## Original training scripts
 
-To access the dataset, you will need to agree to the terms and conditions on the Hugging Face page.
-
-## Features
-- **Multimodal Retrieval**: Supports **text-to-image**, **image-to-text**, and **keyword-based** retrieval.  
-- **Advanced AI Integration**: Utilizes **BiomedCLIP** and **3D vision transformers** for enhanced retrieval accuracy.  
-- **Medical Expert Review**: Data has been carefully curated, translated, and reviewed by medical professionals.  
-
-For more details, check out our paper and dataset page. 🚀
+The following sections describe the scripts in the repository root. For the checkpoints above, use the [retrieval directory](retrieval/README.md) and its own requirements.
 
 ## Requirements
 
@@ -56,8 +44,8 @@ For more details, check out our paper and dataset page. 🚀
 
 ## Data Structure
 
-The model is designed to work with the BIMCV-R dataset format, but can be adapted for other medical imaging datasets. Expected directory structure:
-data_root/
+The model is designed to work with the BIMCV-R dataset format, but can be adapted for other medical imaging datasets. The scripts expect this directory structure.
+
 ```plaintext
 data_root/
 ├── CT*/
@@ -120,9 +108,9 @@ torchrun --nproc_per_node=8 --master_port=12346 main_ddp.py \
 | `--wandb_project` | str  | `MedFinder`                            | Weights & Biases project name                   |
 | `--wandb_name`  | str    | `run_name`                             | Weights & Biases run name                       |
 
-## Model Architecture
+## Model architecture in the original scripts
 
-MedFinder consists of three main components:
+The original scripts use three components.
 
 - **Visual Encoder**: Processes 3D medical images using either **ResNet50** or **Vision Transformer**  
 - **Text Encoder**: Processes medical reports using **BioBERT**  

@@ -1,6 +1,6 @@
-# Official MedFinder extension · Multiscale CT and report retrieval
+# MedFinder Multiscale · CT and report retrieval
 
-[Download the 4,371-pair pilot heads and the validation lock](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371). This extension of [MedFinder](https://arxiv.org/abs/2403.15992) trains retrieval heads on frozen SPECTRE encoders. The [earlier 3D ViT](../README.md) uses a different backbone. The pilot uses the same 875 paired test items and 688 test patients as the earlier experiment. This is a subset with a new patient split. It does not establish a full-dataset improvement over the paper.
+[Download the 4,371-pair pilot heads and the validation lock](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371). This official extension of [MedFinder](https://arxiv.org/abs/2403.15992) trains retrieval heads on frozen CT and report encoders pretrained by [Claessens et al.](https://arxiv.org/abs/2511.17209). The [earlier 3D ViT](../README.md) uses a different backbone. The pilot uses the same 875 paired test items and 688 test patients as the earlier experiment. This is a subset with a new patient split. It does not establish a full-dataset improvement over the paper.
 
 | Test method | CT → English R@1 | R@5 | R@10 | English → CT R@1 | R@5 | R@10 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -22,7 +22,7 @@ python -m unittest test_multiscale test_retrieval
 python assets.py
 ```
 
-Review [assets.json](assets.json). The helper downloads pinned SPECTRE source, weights and tokenizer files, including Python code imported from the vendor directory. It checks SHA-256 for every file. Review the upstream code before use. Obtain authorized access to [BIMCV-R](https://huggingface.co/datasets/cyd0806/BIMCV-R) at revision `4f5b6099f0c75bfd1a9b9fa80d2048142ede1844`. Place `meta_1.zip`, `BIMCV-R.csv` and the 25 CT archives in [the pilot manifest](../pilot25_archives.json) in `../data`. Use a fresh cache and run directory. Keep inputs, embeddings and caches private.
+Review [assets.json](assets.json). The helper downloads pinned encoder source, weights and tokenizer files, including Python code imported from the vendor directory. It checks SHA-256 for every file. Review the upstream code before use. Obtain authorized access to [BIMCV-R](https://huggingface.co/datasets/cyd0806/BIMCV-R) at revision `4f5b6099f0c75bfd1a9b9fa80d2048142ede1844`. Place `meta_1.zip`, `BIMCV-R.csv` and the 25 CT archives in [the pilot manifest](../pilot25_archives.json) in `../data`. Use a fresh cache and run directory. Keep inputs, embeddings and caches private.
 
 ```bash
 manifest=../pilot25_archives.json
@@ -79,4 +79,4 @@ Both recipes use two residual MLPs. They differ in feature standardization, drop
 
 ## Attribution and limitations
 
-Cite [Chen et al.](https://arxiv.org/abs/2403.15992), [Claessens et al.](https://github.com/cclaess/SPECTRE), [SPECTRE-Large](https://huggingface.co/cclaess/SPECTRE-Large), [the SPECTRE multimodal checkpoints](https://huggingface.co/cclaess/SPECTRE) and [Qwen3-Embedding](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B). The released heads are available for noncommercial research under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Respect each upstream component's terms. Pretraining overlap has not been independently ruled out. No clinical validation.
+Cite [Chen et al.](https://arxiv.org/abs/2403.15992), [Claessens et al.](https://arxiv.org/abs/2511.17209) for the [pretrained CT and text encoders](assets.json) and [Qwen3-Embedding](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B). The released heads are available for noncommercial research under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Respect each upstream component's terms. Pretraining overlap has not been independently ruled out. No clinical validation.

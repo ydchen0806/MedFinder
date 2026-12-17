@@ -1,4 +1,4 @@
-"""Extract frozen SPECTRE representations in native RAS axes. No report data is used here."""
+"""Extract frozen CT representations in native RAS axes. No report data is used here."""
 
 import argparse
 import gzip

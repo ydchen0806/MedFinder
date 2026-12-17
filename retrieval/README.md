@@ -140,7 +140,7 @@ python pilot131.py data cache text.safetensors pilot --eval-only
 python pilot131.py data cache text.safetensors runs/pilot131
 ```
 
-## Additional model · Multiscale retrieval with frozen SPECTRE encoders
+## MedFinder Multiscale
 
 [Code, preparation and evaluation](multiscale/README.md) · [Download the six retrieval heads](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371)
 
@@ -148,30 +148,25 @@ On the same 875-pair pilot test gallery as the dual-view ViT above, the new mode
 
 ## Start with the released adapter
 
-[Download the weights and model card](https://huggingface.co/cyd0806/MedFinder-SPECTRE-Adapter). This experiment trains two 512-dimensional residual projections with symmetric contrastive loss on a subset of BIMCV-R. It requires SPECTRE-Large image and text **SigLIP projections**. It cannot encode a raw CT or a string. The [model card](https://huggingface.co/cyd0806/MedFinder-SPECTRE-Adapter) includes an inference example.
+This 317-series experiment learns two residual maps on frozen 512-dimensional SigLIP projections from [Claessens et al.](https://arxiv.org/abs/2511.17209). The adapter takes precomputed features for both modalities. It cannot encode raw CTs or report text.
 
-Accept the [BIMCV-R conditions](https://huggingface.co/datasets/cyd0806/BIMCV-R) for non-commercial academic research. Access is automatic. No email is required. Authenticate with `hf auth login` and use these commands to evaluate the released weights or retrain them.
+Accept the [BIMCV-R conditions](https://huggingface.co/datasets/cyd0806/BIMCV-R) for non-commercial academic research, then run `hf auth login`. Access is automatic. The [download script](adapter_assets.py) fetches the metadata, corrected v5 features by [chn123](https://huggingface.co/chn123) and released adapter weights at pinned revisions. It checks all three SHA-256 digests. Run from this directory.
 
 ```bash
-hf download cyd0806/BIMCV-R meta_1.zip --repo-type dataset --local-dir data
-hf download chn123/spectre-ctrate-bimcv-500-benchmarks \
-  v5_corrected_spectre/spectre_bimcv_317_v5_embeddings.npz --repo-type dataset \
-  --revision 32a63a79bdfb491df8185b25259f129729ec9c5a --local-dir data
-hf download cyd0806/MedFinder-SPECTRE-Adapter model.safetensors --local-dir released
-FEATURES=data/v5_corrected_spectre/spectre_bimcv_317_v5_embeddings.npz
-python adapter.py "$FEATURES" data/meta_1.zip released --evaluate
-python adapter.py "$FEATURES" data/meta_1.zip runs/adapter
+python adapter_assets.py
+python adapter.py data/features.npz data/meta_1.zip released --evaluate
+python adapter.py data/features.npz data/meta_1.zip runs/adapter
 ```
 
-The [corrected feature set](https://huggingface.co/datasets/chn123/spectre-ctrate-bimcv-500-benchmarks) covers 317 series from 315 patients. Split by patient into 221 training, 32 validation and 64 test pairs. Choose learning rate and step by mean validation MRR. Each direction ranks all 64 test candidates. Chance R@10 is 15.625%. One query changes recall by 1.56 percentage points.
+The corrected feature set covers 317 series from 315 patients. Split by patient into 221 training, 32 validation and 64 test pairs. Choose learning rate and step by mean validation MRR. Each direction ranks all 64 test candidates. Chance R@10 is 15.625%. One query changes recall by 1.56 percentage points.
 
 | Query | Model | R@1 (%) | R@5 (%) | R@10 (%) | Median rank | Mean rank | MRR |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Report | Frozen SPECTRE | 14.06 | 42.19 | 56.25 | 9 | 15.47 | 0.262 |
+| Report | Frozen projections | 14.06 | 42.19 | 56.25 | 9 | 15.47 | 0.262 |
 | Report | Adapter | 17.19 | 43.75 | 59.38 | 6 | 14.00 | 0.300 |
-| CT | Frozen SPECTRE | 23.44 | 42.19 | 60.94 | 8 | 15.34 | 0.331 |
+| CT | Frozen projections | 23.44 | 42.19 | 60.94 | 8 | 15.34 | 0.331 |
 | CT | Adapter | 21.88 | 50.00 | 59.38 | 5.5 | 14.13 | 0.345 |
 
 The adapted model improves reciprocal rank in both directions. For CT queries, R@1 and R@10 each lose one hit. The cohort, encoders and gallery size differ from the [MICCAI 2024 paper](https://arxiv.org/abs/2403.15992). This pilot does not establish a gain over the paper. The feature source documents geometry limitations. Pretraining overlap is unknown.
 
-For research use only. No clinical validation. Cite [Chen et al.](https://arxiv.org/abs/2403.15992), [Claessens et al.](https://github.com/cclaess/SPECTRE), the [corrected feature release](https://huggingface.co/datasets/chn123/spectre-ctrate-bimcv-500-benchmarks) and [BiomedCLIP](https://arxiv.org/abs/2303.00915) as applicable.
+For research use only. No clinical validation. Cite [Chen et al.](https://arxiv.org/abs/2403.15992), [Claessens et al.](https://arxiv.org/abs/2511.17209), [chn123’s corrected features](adapter_assets.py) and [BiomedCLIP](https://arxiv.org/abs/2303.00915) as applicable.

@@ -18,7 +18,7 @@ SHA = '3d795370fe2b17a5a31c97f7750475439a6e286b401c130d2c79d084dcbf624c'
 
 
 class RetrievalAdapter(nn.Module):
-    """Residual maps on SPECTRE-Large image and report projections."""
+    """Residual maps on frozen CT and report projections."""
     def __init__(self):
         super().__init__()
         for name in ('image', 'text'):
