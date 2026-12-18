@@ -2,13 +2,23 @@
 
 Official code and checkpoints for **[BIMCV-R: A Landmark Dataset for 3D CT Text-Image Retrieval](https://link.springer.com/chapter/10.1007/978-3-031-72120-5_12)**, MICCAI 2024.
 
-[Paper](https://arxiv.org/abs/2403.15992) · [Dataset](https://huggingface.co/datasets/cyd0806/BIMCV-R) · [Training and evaluation](retrieval/README.md) · [Multiscale weights](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371)
+[Paper](https://arxiv.org/abs/2403.15992) · [Dataset](https://huggingface.co/datasets/cyd0806/BIMCV-R) · [Training and evaluation](retrieval/README.md) · [Multiscale weights](https://huggingface.co/cyd0806/MedFinder-Multiscale-BIMCV-R)
 
 MedFinder retrieves English radiology reports from 3D CT scans and finds scans that match a report. Our MICCAI method combines two augmented views of a scan through cross-attention and aligns the CT representation with a frozen BiomedCLIP text encoder.
 
 ## Official checkpoints
 
-For the dual-view method, start with the [3D ViT training guide](retrieval/README.md#train-a-3d-vit-from-the-original-ct-volumes). For our newer **MedFinder Multiscale** model, follow the [feature extraction and scoring guide](retrieval/multiscale/README.md). We trained six retrieval heads on frozen, externally pretrained CT and text encoders. Download the encoders separately using the [asset manifest](retrieval/multiscale/assets.json).
+For the dual-view method, start with the [3D ViT training guide](retrieval/README.md#train-a-3d-vit-from-the-original-ct-volumes). For our newer **MedFinder Multiscale** model, follow the [feature extraction and scoring guide](retrieval/multiscale/README.md). For the full release, we trained 6 retrieval heads on frozen, externally pretrained CT and text encoders. Download the encoders separately using the [asset manifest](retrieval/multiscale/assets.json).
+
+### Full BIMCV-R results
+
+The full release covers all 8,069 CT–report pairs. Each of the 1,613 held-out queries ranks every candidate in the opposite modality. We report independent retrieval with one paired target per query. Recall is the percentage of queries whose target ranks within the first K.
+
+| Weights | CT → report R@10 | Report → CT R@10 | CT → report R@1 | Report → CT R@1 |
+|---|---:|---:|---:|---:|
+| [MedFinder Multiscale](https://huggingface.co/cyd0806/MedFinder-Multiscale-BIMCV-R) | 18.60% | 18.47% | 3.84% | 3.41% |
+
+[All metrics, protocols and uncertainty](retrieval/RESULTS.md) · [Prepare the data and run the full evaluation](retrieval/multiscale/README.md#run-released-weights)
 
 ### BIMCV-R pilot results
 
@@ -19,7 +29,7 @@ Both checkpoints use the same 875 held-out CT–report pairs from 688 patients. 
 | [MedFinder Multiscale](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371) | **23.77%** | **22.74%** | [Run the six heads](retrieval/multiscale/README.md#run-released-weights) |
 | [MedFinder dual-view 3D ViT](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot4371) | 4.23% | 4.23% | [Train and evaluate](retrieval/README.md#compare-single-and-dual-views-on-25-archives) |
 
-These runs cover 4,371 of the 8,069 BIMCV-R pairs. The encoders, training filters and number of views differ between runs. Report these pilot scores separately from the MICCAI benchmark. We will add the full patient-split results after evaluation.
+These runs cover 4,371 of the 8,069 BIMCV-R pairs. The encoders, training filters and number of views differ between runs. Report these pilot scores separately from the MICCAI benchmark.
 
 For smaller experiments, see the [131-pair ViT checkpoint](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT-Pilot131) and the [317-series adapter](retrieval/README.md#start-with-the-released-adapter).
 

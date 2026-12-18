@@ -1,5 +1,7 @@
 # Official MedFinder training and evaluation
 
+[Full results and evaluation protocols](RESULTS.md) · [Multiscale weights](https://huggingface.co/cyd0806/MedFinder-Multiscale-BIMCV-R)
+
 Use Python 3.10+ in a separate environment. Install the PyTorch build for your GPU and run the commands below from the retrieval directory. The original scripts and their historical dependencies are separate.
 
 ```bash
@@ -141,6 +143,8 @@ python pilot131.py data cache text.safetensors runs/pilot131
 ```
 
 ## MedFinder Multiscale
+
+See the [full 1,613-pair evaluation](RESULTS.md) and the [full release guide](multiscale/README.md#run-released-weights). The following links cover the earlier subset.
 
 [Code, preparation and evaluation](multiscale/README.md) · [Download the six retrieval heads](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371)
 

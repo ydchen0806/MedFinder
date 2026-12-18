@@ -1,5 +1,11 @@
 # MedFinder Multiscale · CT and report retrieval
 
+[Full retrieval weights](https://huggingface.co/cyd0806/MedFinder-Multiscale-BIMCV-R) · [Full results and protocols](../RESULTS.md) · [Evaluation commands](#run-released-weights)
+
+The full release uses 6 learned retrieval heads on frozen image and report representations. On the 1,613-pair test gallery, direct R@10 is 18.60% for CT → report and 18.47% for report → CT. Obtain the frozen encoders and prepare the features first.
+
+## Pilot results
+
 [Download the 4,371-pair pilot heads and the validation lock](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371). This official extension of [MedFinder](https://arxiv.org/abs/2403.15992) trains retrieval heads on frozen CT and report encoders pretrained by [Claessens et al.](https://arxiv.org/abs/2511.17209). The [earlier 3D ViT](../README.md) uses a different backbone. The pilot uses the same 875 paired test items and 688 test patients as the earlier experiment. This is a subset with a new patient split. It does not establish a full-dataset improvement over the paper.
 
 | Test method | CT → English R@1 | R@5 | R@10 | English → CT R@1 | R@5 | R@10 |
@@ -25,7 +31,7 @@ python assets.py
 Review [assets.json](assets.json). The helper downloads pinned encoder source, weights and tokenizer files, including Python code imported from the vendor directory. It checks SHA-256 for every file. Review the upstream code before use. Obtain authorized access to [BIMCV-R](https://huggingface.co/datasets/cyd0806/BIMCV-R) at revision `4f5b6099f0c75bfd1a9b9fa80d2048142ede1844`. Place `meta_1.zip`, `BIMCV-R.csv` and the CT archives in `../data`. Choose [25 archives](../pilot25_archives.json) for the pilot or [all 40 archives](full.json) for the full patient split. Set the manifest before preparing or extracting any features. Use a fresh cache and run directory. Keep inputs, embeddings and caches private.
 
 ```bash
-manifest=../pilot25_archives.json  # for all 40 archives, use manifest=full.json
+manifest=full.json  # for the pilot, use manifest=../pilot25_archives.json
 python prepare_plus.py --manifest "$manifest"
 python text_features.py
 for scale in cache physical small
@@ -38,9 +44,18 @@ The physical view uses RAS orientation and nominal spacing of 0.5 × 0.5 × 1 mm
 
 ## Run released weights
 
-Use the release and manifest from the same experiment. For the pilot, run the following commands.
+Use a separate directory for each release. After preparation with `manifest=full.json`, evaluate the full checkpoint using the commands below. The lock selects cache, physical views and a training-mean offset coefficient of 0.0. The evaluation command computes the required reference features from training rows.
 
 ```bash
+hf download cyd0806/MedFinder-Multiscale-BIMCV-R --revision 6349ed9b774ada5ff8dfecebdd784774ecb697ad --local-dir full-release
+python ensemble.py test --manifest full.json --out full-release --lock full-release/locked.json
+python audit.py --manifest full.json --release full-release --output full-check.json
+```
+
+For the pilot, prepare with `manifest=../pilot25_archives.json` and use a separate directory.
+
+```bash
+manifest=../pilot25_archives.json
 hf download cyd0806/MedFinder-Multiscale-Pilot4371 --local-dir released
 python ensemble.py test --manifest "$manifest" --out released --lock released/locked.json
 python audit.py --manifest "$manifest" --release released --output check.json
