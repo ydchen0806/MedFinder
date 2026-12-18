@@ -34,7 +34,7 @@ def main():
                 if not (cache / f"{i:04d}.npz").exists():
                     store(z.read(member), cache, i)
         print(name, len(index), flush=True)
-    assert len(index) == {25: 4371, 40: 8069}[len(manifest)]
+    assert len(index) == {15: 1921, 17: 2398, 25: 4371, 40: 8069}[len(manifest)]
     write(data / "multiscale_index.json", index)
 
 

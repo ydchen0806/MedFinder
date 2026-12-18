@@ -21,6 +21,17 @@ The full release covers all 8,069 CT–report pairs. Each of the 1,613 held-out 
 
 [All metrics, protocols and uncertainty](retrieval/RESULTS.md) · [Prepare the data and run the full evaluation](retrieval/multiscale/README.md#run-released-weights)
 
+### MedFinder Dual View · 17-archive evaluation
+
+Our [dual-view extension](retrieval/multiscale/DUAL_VIEW.md) combines within-scan cross-attention, view consistency and continuous 100-word report sampling. [Download both checkpoint sets](https://huggingface.co/cyd0806/MedFinder-DualView-BIMCV-R-2398).
+
+| Training archives | CT → report R@10, 467 pairs | Report → CT R@10, 467 pairs | CT → report R@10, 467 CTs against 1,613 reports |
+|---|---:|---:|---:|
+| 17 | **34.05%** | **33.40%** | **18.84%** |
+| 15 | 31.91% | 30.84% | 16.27% |
+
+Both runs use the same 467 test CTs from 405 patients. The last column includes every English test report. These subset results use fewer queries than the full evaluation above.
+
 ### BIMCV-R pilot results
 
 Both checkpoints use the same 875 held-out CT–report pairs from 688 patients. Each query ranks the entire gallery independently. R@10 is the percentage of queries with the paired item in the first ten results.

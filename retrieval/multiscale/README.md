@@ -4,6 +4,10 @@
 
 The full release uses 6 learned retrieval heads on frozen image and report representations. On the 1,613-pair test gallery, direct R@10 is 18.60% for CT → report and 18.47% for report → CT. Obtain the frozen encoders and prepare the features first.
 
+## Dual-view extension
+
+[MedFinder Dual View](DUAL_VIEW.md) adds regional cross-attention, view consistency and clinical text windows. The [17-archive heads](https://huggingface.co/cyd0806/MedFinder-DualView-BIMCV-R-2398) achieve direct R@10 of 34.05% and 33.40% on 467 pairs. The same 467 CTs score 18.84% against 1,613 reports. See the separate [feature and evaluation commands](DUAL_VIEW.md#prepare-local-inputs).
+
 ## Pilot results
 
 [Download the 4,371-pair pilot heads and the validation lock](https://huggingface.co/cyd0806/MedFinder-Multiscale-Pilot4371). This official extension of [MedFinder](https://arxiv.org/abs/2403.15992) trains retrieval heads on frozen CT and report encoders pretrained by [Claessens et al.](https://arxiv.org/abs/2511.17209). The [earlier 3D ViT](../README.md) uses a different backbone. The pilot uses the same 875 paired test items and 688 test patients as the earlier experiment. This is a subset with a new patient split. It does not establish a full-dataset improvement over the paper.

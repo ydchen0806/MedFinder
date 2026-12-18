@@ -2,6 +2,8 @@
 
 [Multiscale weights and aggregate metrics](https://huggingface.co/cyd0806/MedFinder-Multiscale-BIMCV-R/tree/6349ed9b774ada5ff8dfecebdd784774ecb697ad) · [Dual-view ViT weights](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT) · [Evaluation guide](multiscale/README.md#run-released-weights) · [Data](https://huggingface.co/datasets/cyd0806/BIMCV-R)
 
+The [dual-view extension](multiscale/DUAL_VIEW.md) has a separate 467-pair evaluation and a 467-query evaluation against all 1,613 English reports. The results below use the full patient split.
+
 ## Independent retrieval
 
 We rank all 1,613 candidates for every query in both directions. Recall is a percentage. MRR is mean reciprocal rank. Ranks start at one. Each query has one paired target. Earlier CSV rows break ties. The 875-pair pilot gallery is a subset of this test set. Its scores and the [MICCAI benchmark](https://arxiv.org/abs/2403.15992) use different protocols.
