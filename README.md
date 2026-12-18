@@ -17,6 +17,7 @@ The full release covers all 8,069 CT–report pairs. Each of the 1,613 held-out 
 | Weights | CT → report R@10 | Report → CT R@10 | CT → report R@1 | Report → CT R@1 |
 |---|---:|---:|---:|---:|
 | [MedFinder Multiscale](https://huggingface.co/cyd0806/MedFinder-Multiscale-BIMCV-R) | 18.60% | 18.47% | 3.84% | 3.41% |
+| [MedFinder dual-view 3D ViT](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT) | 5.64% | 4.34% | 0.87% | 0.50% |
 
 [All metrics, protocols and uncertainty](retrieval/RESULTS.md) · [Prepare the data and run the full evaluation](retrieval/multiscale/README.md#run-released-weights)
 

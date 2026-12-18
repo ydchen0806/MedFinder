@@ -1,6 +1,6 @@
 # Official MedFinder training and evaluation
 
-[Full results and evaluation protocols](RESULTS.md) · [Multiscale weights](https://huggingface.co/cyd0806/MedFinder-Multiscale-BIMCV-R)
+[Full results and evaluation protocols](RESULTS.md) · [Multiscale weights](https://huggingface.co/cyd0806/MedFinder-Multiscale-BIMCV-R) · [Dual-view ViT weights](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT)
 
 Use Python 3.10+ in a separate environment. Install the PyTorch build for your GPU and run the commands below from the retrieval directory. The original scripts and their historical dependencies are separate.
 

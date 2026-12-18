@@ -1,6 +1,6 @@
 # MedFinder on the full BIMCV-R patient split
 
-[Multiscale weights and aggregate metrics](https://huggingface.co/cyd0806/MedFinder-Multiscale-BIMCV-R/tree/6349ed9b774ada5ff8dfecebdd784774ecb697ad) · [Evaluation guide](multiscale/README.md#run-released-weights) · [Data](https://huggingface.co/datasets/cyd0806/BIMCV-R)
+[Multiscale weights and aggregate metrics](https://huggingface.co/cyd0806/MedFinder-Multiscale-BIMCV-R/tree/6349ed9b774ada5ff8dfecebdd784774ecb697ad) · [Dual-view ViT weights](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT) · [Evaluation guide](multiscale/README.md#run-released-weights) · [Data](https://huggingface.co/datasets/cyd0806/BIMCV-R)
 
 ## Independent retrieval
 
@@ -8,6 +8,8 @@ We rank all 1,613 candidates for every query in both directions. Recall is a per
 
 | Model | Direction | R@1 | R@5 | R@10 | MRR | Median rank | Mean rank |
 |---|---|---:|---:|---:|---:|---:|---:|
+| Dual-view ViT · primary | CT → report | 0.87 | 2.73 | 5.64 | 0.0265 | 264.0 | 393.40 |
+| Dual-view ViT · primary | Report → CT | 0.50 | 2.67 | 4.34 | 0.0238 | 259.0 | 395.83 |
 | Frozen projections | CT → report | 2.29 | 6.26 | 9.73 | 0.0495 | 278.0 | 436.20 |
 | Frozen projections | Report → CT | 1.98 | 5.46 | 8.68 | 0.0457 | 279.0 | 447.39 |
 | MedFinder Multiscale | CT → report | 3.84 | 12.09 | 18.60 | 0.0891 | 93.0 | 257.38 |
@@ -59,5 +61,18 @@ The batch method uses all unlabeled queries and candidates at once and assumes o
 |---|---|---:|---:|---:|---:|---:|---:|
 | Multiscale · batch | CT → report | 3.78 | 13.14 | 19.59 | 0.0917 | 88.0 | 254.45 |
 | Multiscale · batch | Report → CT | 4.03 | 11.59 | 18.91 | 0.0900 | 84.0 | 270.12 |
+
+## Dual-view 3D ViT
+
+The [ViT release](https://huggingface.co/cyd0806/MedFinder-BIMCV-R-ViT/tree/d641e1fa76cf9b8fc8cd1655c485620e7f3004cf) contains the primary checkpoint and two comparisons. Each uses frozen BiomedCLIP report embeddings. The primary image encoder starts from random weights. The run excludes 20 training scans with a filename subject present in a held-out set, leaving 5,649 eligible training pairs. Training lasts 30 epochs. Mean bidirectional validation MRR selects the epoch.
+
+For each comparison we select among a random initialization, BiomedCLIP image initialization and the latter with CSV filtering. The **patient** comparison retains the metadata split without the additional filename exclusion. The **row** protocol uses 1,614 test pairs, with 553 patients common to training and test. The following scores describe those separate protocols.
+
+| Model | Direction | R@1 | R@5 | R@10 | MRR | Median rank | Mean rank |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ViT · patient comparison | CT → report | 0.62 | 2.42 | 3.97 | 0.0230 | 283.0 | 413.50 |
+| ViT · patient comparison | Report → CT | 0.62 | 1.86 | 4.28 | 0.0226 | 264.0 | 396.96 |
+| ViT · row comparison | CT → report | 0.25 | 1.61 | 2.23 | 0.0116 | 683.5 | 718.88 |
+| ViT · row comparison | Report → CT | 0.19 | 1.55 | 2.29 | 0.0116 | 650.0 | 711.04 |
 
 For non-commercial research. See the [encoder credits and limitations](multiscale/README.md#attribution-and-limitations) and terms in each release. These models have no clinical validation.
