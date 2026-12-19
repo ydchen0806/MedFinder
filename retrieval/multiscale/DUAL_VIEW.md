@@ -34,6 +34,22 @@ The same 467 CT queries now rank all 1,613 English test reports, including 1,146
 | 17 | 467 | 1,613 | 3.43 | 11.35 | **18.84** | 83 | 271.28 |
 | 15 | 467 | 1,613 | 3.64 | 10.28 | 16.27 | 97 | 276.74 |
 
+## Verify the checkpoints without patient data
+
+The [Hugging Face repository](https://huggingface.co/cyd0806/MedFinder-DualView-BIMCV-R-2398) contains both checkpoint sets and the [retrieval source](https://huggingface.co/cyd0806/MedFinder-DualView-BIMCV-R-2398/tree/main/retrieval). Run the following from the directory containing this guide. The first check uses only the Python standard library. It compares the validation locks, archive manifests and all 12 weight files with the published hashes.
+
+```bash
+hf download cyd0806/MedFinder-DualView-BIMCV-R-2398 --include 'train15/*' 'train17/*' --local-dir dual-weights
+python verify_dual.py dual-weights
+```
+
+With the [Python dependencies](README.md#preparation) installed, run an optional CPU check. It scores two synthetic CT inputs against three synthetic reports, then checks that the first query gives the same scores on its own. This tests loading and inference without accessing the dataset or estimating retrieval accuracy.
+
+```bash
+export PYTHONPATH="$PWD:$PWD/.."
+OMP_NUM_THREADS=2 python verify_dual.py dual-weights --smoke
+```
+
 ## Prepare local inputs
 
 Follow the [environment and frozen encoder setup](README.md#preparation). Run from this directory. Use an authorized copy of the pinned metadata, the CSV and the archives named in [dual17.json](dual17.json) in the parent data directory. Use a fresh feature directory for these runs. Keep all scans, reports and per-case embeddings private.
@@ -56,8 +72,9 @@ The clinical window script accepts `--weights` pointing to a local BiomedCLIP di
 
 ## Evaluate the released heads
 
+Use the verified weights and the prepared features from the steps above.
+
 ```bash
-hf download cyd0806/MedFinder-DualView-BIMCV-R-2398 --local-dir dual-weights
 python dual_release.py evaluate --archives 17 --out dual-weights/train17
 python dual_release.py evaluate --archives 15 --out dual-weights/train15
 ```

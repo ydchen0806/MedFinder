@@ -23,7 +23,7 @@ The full release covers all 8,069 CT–report pairs. Each of the 1,613 held-out 
 
 ### MedFinder Dual View · 17-archive evaluation
 
-Our [dual-view extension](retrieval/multiscale/DUAL_VIEW.md) combines within-scan cross-attention, view consistency and continuous 100-word report sampling. [Download both checkpoint sets](https://huggingface.co/cyd0806/MedFinder-DualView-BIMCV-R-2398).
+Our [dual-view extension](retrieval/multiscale/DUAL_VIEW.md) combines within-scan cross-attention, view consistency and continuous 100-word report sampling. [Download both checkpoint sets](https://huggingface.co/cyd0806/MedFinder-DualView-BIMCV-R-2398) or [verify the weights and run a CPU example without patient data](retrieval/multiscale/DUAL_VIEW.md#verify-the-checkpoints-without-patient-data).
 
 | Training archives | CT → report R@10, 467 pairs | Report → CT R@10, 467 pairs | CT → report R@10, 467 CTs against 1,613 reports |
 |---|---:|---:|---:|
